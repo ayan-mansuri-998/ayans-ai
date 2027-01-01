@@ -1,3 +1,11 @@
+# Ayan's AI
+
+> **Custom Android AI assistant by [Ayan Mansuri](https://github.com/ayan-mansuri-998)** — featuring Ayan's low-poly mask icon, a simpler home screen, separate package ID (`app.ayansai`), and the universal **Any AI Agent** connector (Groq, Mistral, xAI Grok, Together, Ollama, LM Studio, or any OpenAI-compatible URL + all 8 built-in providers).
+>
+> Based on **[PhoneDive](https://github.com/tamtom/phonedive)** by **Omar Altamimi** ([omartamimi.com](https://omartamimi.com)), licensed under **GNU GPLv3** with Section 7(b) attribution terms (see [NOTICE.md](NOTICE.md) and [LICENSE](LICENSE)).
+
+---
+
 <div align="center">
   <img src="docs/assets/phonedive-banner.png" alt="PhoneDive: free, open-source Skydive for Android and iOS" width="100%" />
   <h3>Say it or type it. PhoneDive does it on your phone.</h3>

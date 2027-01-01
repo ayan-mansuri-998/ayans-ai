@@ -14,7 +14,7 @@ android {
     namespace = "app.phonedive"
     compileSdk = 37
     defaultConfig {
-        applicationId = "app.phonedive"
+        applicationId = "app.ayansai"
         minSdk = 30
         targetSdk = 36
         versionCode = 13
