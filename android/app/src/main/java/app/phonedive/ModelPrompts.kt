@@ -2,6 +2,7 @@ package app.phonedive
 
 /** Prompt profile matching each supported PhoneDive Android AI provider. */
 enum class ModelPromptProfile(val id: String) {
+    CUSTOM("custom"),
     GEMINI_LIVE("gemini_live"),
     OPENAI_REALTIME("openai_realtime"),
     OPENROUTER("openrouter"),
@@ -20,7 +21,7 @@ enum class ModelPromptProfile(val id: String) {
 
 /**
  * Tailored Skydive-grade Android mobile control system prompts & tool schemas
- * for all 6 supported model families (pure Kotlin for JVM unit testing).
+ * for all supported model families (pure Kotlin for JVM unit testing).
  * Completely language-universal: supports English (default), Auto-detect, Arabic, Spanish, French, or any user-selected language.
  */
 object ModelPrompts {
@@ -33,6 +34,7 @@ object ModelPrompts {
     ): String {
         val normalized = VoiceLanguages.normalize(languageMode)
         return when (profile) {
+            ModelPromptProfile.CUSTOM -> chatGptPrompt(normalized, yoloMode)
             ModelPromptProfile.GEMINI_LIVE -> geminiLivePrompt(normalized, quietAfterActions, yoloMode)
             ModelPromptProfile.OPENAI_REALTIME -> openaiRealtimePrompt(normalized, quietAfterActions, yoloMode)
             ModelPromptProfile.OPENROUTER -> chatGptPrompt(normalized, yoloMode)

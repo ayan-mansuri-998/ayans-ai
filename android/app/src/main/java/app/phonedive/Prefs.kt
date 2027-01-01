@@ -92,6 +92,11 @@ class Prefs(context: Context) {
     var claudeEffort: String get() = str("claude_effort", "low"); set(v) = put("claude_effort", v)
     var bridgeUrl: String get() = str("bridge_url", "http://127.0.0.1:8765"); set(v) = put("bridge_url", v)
 
+    // ---- Custom Any-AI Agent (OpenAI-compatible) ----
+    var customBaseUrl: String get() = str("custom_base_url", ""); set(v) = put("custom_base_url", v.trim())
+    var customModel: String get() = str("custom_model", ""); set(v) = put("custom_model", v.trim())
+    var customName: String get() = str("custom_name", ""); set(v) = put("custom_name", v.trim())
+
     // ---- App UI Language ----
     // "en" (English, default) | "ar" (Arabic)
     var appLanguage: String
@@ -198,6 +203,7 @@ class Prefs(context: Context) {
 
     val hasActiveCredentials: Boolean
         get() = when (provider) {
+            "custom" -> customBaseUrl.isNotBlank() && customModel.isNotBlank()
             "skydive" -> skydiveSignedIn
             "gemini_live", "gemini_flash" -> !geminiKey.isNullOrBlank()
             "openai_realtime" -> !openaiKey.isNullOrBlank()
@@ -209,6 +215,7 @@ class Prefs(context: Context) {
         }
 
     fun hasCredentialsFor(providerId: String): Boolean = when (providerId) {
+        "custom" -> customBaseUrl.isNotBlank() && customModel.isNotBlank()
         "skydive" -> skydiveSignedIn
         "gemini_live", "gemini_flash" -> !geminiKey.isNullOrBlank()
         "openai_realtime" -> !openaiKey.isNullOrBlank()
@@ -228,6 +235,7 @@ class Prefs(context: Context) {
         set(v) = setSecret("gmk", v)
     var openaiKey: String? get() = getSecret("oak"); set(v) = setSecret("oak", v)
     var openrouterKey: String? get() = getSecret("ork"); set(v) = setSecret("ork", v)
+    var customKey: String? get() = getSecret("csk"); set(v) = setSecret("csk", v)
     var chatGptAccessToken: String? get() = getSecret("cg_at"); set(v) = setSecret("cg_at", v)
     var chatGptRefreshToken: String? get() = getSecret("cg_rt"); set(v) = setSecret("cg_rt", v)
     var skydiveAccessToken: String? get() = getSecret("sd_at"); set(v) = setSecret("sd_at", v)

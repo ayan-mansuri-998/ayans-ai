@@ -1,29 +1,29 @@
 <resources>
-    <string name="app_name">PhoneDive</string>
-    <string name="service_name">تحكم PhoneDive</string>
-    <string name="service_description">يسمح لتطبيق PhoneDive بقراءة الشاشة والتقاط نوافذ التطبيقات والنقر والسحب والتمرير والكتابة عندما تطلب ذلك. لا يعمل شيء حتى تقوم بتشغيل PhoneDive.</string>
-    <string name="notif_service_name">ذاكرة PhoneDive</string>
-    <string name="text_action_label">اسأل PhoneDive</string>
+    <string name="app_name">Ayan\'s AI</string>
+    <string name="service_name">تحكم Ayan\'s AI</string>
+    <string name="service_description">يسمح لتطبيق Ayan\'s AI بقراءة الشاشة والتقاط نوافذ التطبيقات والنقر والسحب والتمرير والكتابة عندما تطلب ذلك. لا يعمل شيء حتى تشغّله.</string>
+    <string name="notif_service_name">ذاكرة Ayan\'s AI</string>
+    <string name="text_action_label">اسأل Ayan\'s AI</string>
 
     <!-- Status & Header -->
     <string name="status_active">نشط</string>
     <string name="status_ready">جاهز</string>
     <string name="status_setup">إعداد</string>
-    <string name="hero_headline_ready">جاهز متى ما أردت</string>
-    <string name="hero_headline_active">PhoneDive يعمل الآن</string>
+    <string name="hero_headline_ready">Ayan\'s AI جاهز</string>
+    <string name="hero_headline_active">Ayan\'s AI يعمل الآن</string>
     <string name="action_done">تم</string>
 
     <!-- Hero & Quick Run -->
-    <string name="btn_start_diving">ابدأ التحكم</string>
+    <string name="btn_start_diving">ابدأ Ayan\'s AI</string>
     <string name="btn_stop_session">إيقاف الجلسة</string>
     <string name="btn_enable_controls">تفعيل التحكم</string>
-    <string name="hint_quick_command">اسأل أو اكتب أمراً…</string>
+    <string name="hint_quick_command">اسأل Ayan\'s AI أي شيء…</string>
     <string name="btn_run">تشغيل</string>
     <string name="toast_enable_controls_first">فعّل خدمة التحكم أولاً</string>
     <string name="toast_enable_accessibility_first">فعّل إمكانية الوصول أولاً</string>
 
     <!-- Setup Wizard -->
-    <string name="setup_title">إعداد PhoneDive</string>
+    <string name="setup_title">إعداد Ayan\'s AI</string>
     <string name="setup_step_of">الخطوة %1$d من %2$d</string>
     <string name="setup_step_mic">السماح بالميكروفون</string>
     <string name="setup_step_ai">اختر الذكاء الاصطناعي</string>
@@ -465,7 +465,20 @@
 
     <!-- Issue #2: Output Display, AI Voice Mute, Custom Wake Word & Experimental 24h Memory -->
     <string name="notif_channel_replies">ردود المساعد</string>
-    <string name="notif_reply_title">PhoneDive</string>
+    <string name="about_custom">اربط أي وكيل ذكاء اصطناعي أو رابط متوافق مع OpenAI (Groq, Mistral, Grok, Together, Ollama, LM Studio أو مخصص).</string>
+    <string name="provider_tag_any_ai">أي رابط</string>
+    <string name="custom_presets_label">إعدادات سريعة</string>
+    <string name="custom_hint_url">رابط API (مثال: https://api.groq.com/openai/v1)</string>
+    <string name="custom_hint_model">معرّف النموذج (مثال: llama-3.3-70b-versatile)</string>
+    <string name="custom_hint_key">مفتاح API (اختياري لـ Ollama / LM Studio)</string>
+    <string name="custom_hint_name">الاسم الظاهر (اختياري)</string>
+    <string name="custom_test_save">اختبار وحفظ</string>
+    <string name="custom_testing">جارٍ الاختبار…</string>
+    <string name="custom_saved_fmt">تم الاتصال خلال %1$d مللي ثانية ✓</string>
+    <string name="custom_saved_plain">تم حفظ الذكاء المخصص</string>
+    <string name="custom_missing_fields">أدخل الرابط ومعرّف النموذج</string>
+    <string name="about_customizer_note">تم تخصيصه كـ Ayan\'s AI بواسطة أيان منصوري (github.com/ayan-mansuri-998).</string>
+    <string name="notif_reply_title">Ayan\'s AI</string>
     <string name="overlay_mode_wake_custom_fmt">الوضع: %1$s</string>
     <string name="overlay_chip_wake_custom">نداء</string>
     <string name="mic_wake_custom_short">نداء</string>

@@ -659,6 +659,9 @@ class Agent(private val svc: AgentService) {
     }
 
     private fun makeSinglePlanner(providerId: String): Planner? = when (providerId) {
+        "custom" -> prefs.customBaseUrl.takeIf { it.isNotBlank() && prefs.customModel.isNotBlank() }?.let {
+            CustomOpenAiPlanner(it, prefs.customKey.orEmpty(), prefs.customModel)
+        }
         "openrouter" -> prefs.openrouterKey?.let { OpenRouterPlanner(it, prefs.openrouterModel) }
         "chatgpt" -> if (prefs.chatGptSignedIn) ChatGptPlanner(chatGptAuth, prefs.chatGptModel, prefs.chatGptEffectiveEffort(prefs.chatGptModel)) else null
         "deepseek" -> prefs.deepseekKey?.let { DeepSeekPlanner(it, prefs.deepseekModel) }

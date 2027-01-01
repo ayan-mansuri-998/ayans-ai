@@ -229,8 +229,120 @@ class ModelSheet(
 
         val body = LinearLayout(activity).apply { orientation = LinearLayout.VERTICAL }
         detail.addView(ScrollView(activity).apply { isVerticalScrollBarEnabled = false; addView(body) }, LinearLayout.LayoutParams(-1, 0, 1f))
+        if (shown == "custom") {
+            addCustomAgentPanel(body)
+            if (connected) addOptions()
+            return
+        }
         if (connected) addModels(body) else addConnect(body)
         if (connected) addOptions()
+    }
+
+    private fun addCustomAgentPanel(body: LinearLayout) {
+        // 1-tap quick preset chips (Groq, Mistral, xAI Grok, Together, Ollama, LM Studio)
+        body.addView(text(str(R.string.custom_presets_label), 12f, DivePalette.DETAIL, bold = true),
+            LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(6f) })
+
+        val presetScroll = android.widget.HorizontalScrollView(activity).apply {
+            isHorizontalScrollBarEnabled = false
+        }
+        val presetRow = LinearLayout(activity).apply { orientation = LinearLayout.HORIZONTAL }
+
+        val nameField = customField(str(R.string.custom_hint_name), prefs.customName, secret = false)
+        val urlField = customField(str(R.string.custom_hint_url), prefs.customBaseUrl, secret = false)
+        val modelField = customField(str(R.string.custom_hint_model), prefs.customModel, secret = false)
+        val keyField = customField(
+            if (prefs.customKey.isNullOrBlank()) str(R.string.custom_hint_key) else str(R.string.hint_key_saved_update),
+            "",
+            secret = true,
+        )
+
+        for (preset in CustomAgentCatalog.presets) {
+            val isCurrent = prefs.customBaseUrl.equals(preset.baseUrl, ignoreCase = true)
+            presetRow.addView(TextView(activity).apply {
+                text = preset.label
+                textSize = 12.5f
+                setTypeface(typeface, Typeface.BOLD)
+                setTextColor(if (isCurrent) Color.WHITE else DivePalette.SKY_DEEP)
+                setPadding(dp(12f), dp(7f), dp(12f), dp(7f))
+                background = if (isCurrent) {
+                    diveGradientPill(d, DivePalette.SKY_START, DivePalette.SKY_DEEP)
+                } else {
+                    diveCardDrawable(d, 999f, 0x33218DFA, Color.WHITE)
+                }
+                setOnClickListener {
+                    performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                    nameField.setText(preset.label)
+                    urlField.setText(preset.baseUrl)
+                    modelField.setText(preset.model)
+                    keyField.hint = if (preset.needsKey) str(R.string.custom_hint_key) else "${preset.label} (no key needed)"
+                }
+            }, LinearLayout.LayoutParams(-2, -2).apply { marginEnd = dp(6f) })
+        }
+        presetScroll.addView(presetRow)
+        body.addView(presetScroll, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(10f) })
+
+        body.addView(nameField, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(7f) })
+        body.addView(urlField, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(7f) })
+        body.addView(modelField, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(7f) })
+        body.addView(keyField, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(10f) })
+
+        val statusNote = text(error, 12.5f, DivePalette.CORAL_DEEP).apply {
+            visibility = if (error.isNotEmpty()) View.VISIBLE else View.GONE
+        }
+
+        body.addView(primary(str(if (busy) R.string.custom_testing else R.string.custom_test_save)) {
+            if (busy) return@primary
+            val rawUrl = urlField.text.toString().trim()
+            val rawModel = modelField.text.toString().trim()
+            val rawName = nameField.text.toString().trim()
+            val typedKey = keyField.text.toString().trim()
+            if (rawUrl.isEmpty() || rawModel.isEmpty()) {
+                statusNote.text = str(R.string.custom_missing_fields)
+                statusNote.setTextColor(DivePalette.CORAL_DEEP)
+                statusNote.visibility = View.VISIBLE
+                return@primary
+            }
+            val effectiveKey = typedKey.ifEmpty { prefs.customKey.orEmpty() }
+            busy = true
+            error = ""
+            statusNote.text = str(R.string.custom_testing)
+            statusNote.setTextColor(DivePalette.DETAIL)
+            statusNote.visibility = View.VISIBLE
+            scope.launch {
+                val res = CustomOpenAiPlanner.testConnection(rawUrl, effectiveKey, rawModel)
+                busy = false
+                prefs.customName = rawName
+                prefs.customBaseUrl = rawUrl
+                prefs.customModel = rawModel
+                if (typedKey.isNotEmpty()) prefs.customKey = typedKey
+                Assistants.activate(prefs, "custom")
+                AgentService.instance?.applySettings()
+                onChanged()
+                res.onSuccess { ms ->
+                    android.widget.Toast.makeText(activity, str(R.string.custom_saved_fmt, ms), android.widget.Toast.LENGTH_SHORT).show()
+                    dialog.dismiss()
+                }.onFailure { err ->
+                    // Still save settings so users can edit URL/model or test offline later.
+                    statusNote.text = "Saved · test failed: ${err.message?.take(120) ?: "check URL/key"}"
+                    statusNote.setTextColor(DivePalette.CORAL_DEEP)
+                    statusNote.visibility = View.VISIBLE
+                }
+            }
+        })
+        body.addView(statusNote, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8f) })
+    }
+
+    private fun customField(hintText: String, initial: String, secret: Boolean) = EditText(activity).apply {
+        hint = hintText
+        setText(initial)
+        isSingleLine = true
+        textSize = 13.5f
+        setTextColor(DivePalette.INK)
+        setHintTextColor(DivePalette.MUTED)
+        setPadding(dp(12f), dp(11f), dp(12f), dp(11f))
+        background = diveCardDrawable(d, 14f, 0x260C1E38, Color.WHITE)
+        if (secret) maskSecret()
     }
 
     private fun addModels(body: LinearLayout) {
@@ -449,6 +561,7 @@ class ModelSheet(
 
     private companion object {
         val ABOUT = mapOf(
+            "custom" to R.string.about_custom,
             "skydive" to R.string.about_skydive,
             "gemini_live" to R.string.about_gemini_live,
             "openai_realtime" to R.string.about_openai_realtime,

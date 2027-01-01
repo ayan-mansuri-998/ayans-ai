@@ -47,6 +47,7 @@ import android.view.inputmethod.EditorInfo
 import android.widget.Button
 import android.widget.EditText
 import android.widget.HorizontalScrollView
+import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -204,7 +205,19 @@ class MainActivity : Activity() {
             gravity = Gravity.CENTER_VERTICAL
             layoutParams = LinearLayout.LayoutParams(0, -2, 1f)
         }
-        brandRow.addView(DiveGliderView(this), LinearLayout.LayoutParams(dp(30f), dp(30f)).apply { marginEnd = dp(8f) })
+        val headerMask = FrameLayout(this).apply {
+            background = GradientDrawable(
+                GradientDrawable.Orientation.TOP_BOTTOM,
+                intArrayOf(0xFF061124.toInt(), 0xFF0E3556.toInt()),
+            ).apply { cornerRadius = 10f * d }
+            addView(ImageView(this@MainActivity).apply {
+                setImageResource(R.drawable.ic_ayan_mask)
+                scaleType = ImageView.ScaleType.FIT_CENTER
+                setPadding(dp(3f), dp(3f), dp(3f), dp(3f))
+                contentDescription = getString(R.string.app_name)
+            }, FrameLayout.LayoutParams(-1, -1))
+        }
+        brandRow.addView(headerMask, LinearLayout.LayoutParams(dp(32f), dp(32f)).apply { marginEnd = dp(9f) })
         brandRow.addView(TextView(this).apply {
             text = getString(R.string.app_name)
             textSize = 22f
@@ -261,7 +274,7 @@ class MainActivity : Activity() {
         header.addView(settingsToggleBtn)
         root.addView(header, lp(bottom = 14))
 
-        // ==================== PAGE 1: CLEAN 1-SCREEN SUNLIT COCKPIT ====================
+        // ==================== PAGE 1: CLEAN 1-SCREEN COCKPIT ====================
         cockpitPage = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_VERTICAL
@@ -285,7 +298,7 @@ class MainActivity : Activity() {
             clipToPadding = false
         }
 
-        // Airy Hero Stage (floating DiveCloud + Origami Glider + crisp headline + capsule CTA)
+        // Airy Hero Stage (Ayan's mask emblem over living status aura + crisp headline + capsule CTA)
         val heroStage = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
@@ -294,7 +307,30 @@ class MainActivity : Activity() {
             setPadding(0, dp(4f), 0, dp(4f))
         }
         heroCloud = DiveCloudView(this)
-        heroStage.addView(heroCloud, LinearLayout.LayoutParams(dp(184f), dp(184f)).apply { bottomMargin = dp(6f) })
+        val heroEmblem = FrameLayout(this).apply {
+            clipChildren = false
+            clipToPadding = false
+            addView(heroCloud, FrameLayout.LayoutParams(dp(184f), dp(184f), Gravity.CENTER))
+            val maskDisc = FrameLayout(this@MainActivity).apply {
+                background = GradientDrawable(
+                    GradientDrawable.Orientation.TOP_BOTTOM,
+                    intArrayOf(0xFF061124.toInt(), 0xFF0E3556.toInt()),
+                ).apply {
+                    shape = GradientDrawable.OVAL
+                    setStroke(dp(2.5f), 0x8800E5FF.toInt())
+                }
+                applySkyElevation(12f, 0x3A0066CC)
+                addView(ImageView(this@MainActivity).apply {
+                    setImageResource(R.drawable.ic_ayan_mask)
+                    scaleType = ImageView.ScaleType.FIT_CENTER
+                    setPadding(dp(18f), dp(18f), dp(18f), dp(18f))
+                    contentDescription = getString(R.string.app_name)
+                }, FrameLayout.LayoutParams(-1, -1))
+                setOnClickListener { showModelSheet() }
+            }
+            addView(maskDisc, FrameLayout.LayoutParams(dp(122f), dp(122f), Gravity.CENTER))
+        }
+        heroStage.addView(heroEmblem, LinearLayout.LayoutParams(dp(184f), dp(184f)).apply { bottomMargin = dp(6f) })
 
         heroHeadline = TextView(this).apply {
             text = getString(R.string.hero_headline_ready)
@@ -839,6 +875,7 @@ class MainActivity : Activity() {
             setTextColor(accentBlueDeep)
         }, lp(bottom = 6))
         creatorCard.addView(setupDetail(getString(R.string.about_bio)))
+        creatorCard.addView(setupDetail(getString(R.string.about_customizer_note)), lp(top = 8))
         page.addView(creatorCard, lp(bottom = 16))
 
         page.addView(sectionLabel(getString(R.string.about_links_title)), lp(bottom = 8))
@@ -1550,55 +1587,10 @@ class MainActivity : Activity() {
         runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
     }
 
-    private fun renderFollowBanner(sessionActive: Boolean) {
+    private fun renderFollowBanner(@Suppress("UNUSED_PARAMETER") sessionActive: Boolean) {
         followBannerBox.removeAllViews()
-        if (sessionActive || prefs.dismissedFollowBanner) {
-            followBannerBox.visibility = View.GONE
-            return
-        }
-        followBannerBox.visibility = View.VISIBLE
-        val banner = card().apply {
-            val header = LinearLayout(this@MainActivity).apply {
-                orientation = LinearLayout.HORIZONTAL
-                gravity = Gravity.CENTER_VERTICAL
-            }
-            header.addView(TextView(this@MainActivity).apply {
-                text = getString(R.string.follow_banner_title)
-                textSize = 15f
-                setTypeface(typeface, Typeface.BOLD)
-                setTextColor(textPrimary)
-            }, LinearLayout.LayoutParams(0, -2, 1f))
-            header.addView(iconView(R.drawable.ic_close, textHint).apply {
-                contentDescription = getString(R.string.btn_not_now)
-                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
-                setPadding(dp(10f), dp(10f), dp(10f), dp(10f))
-                setOnClickListener {
-                    prefs.dismissedFollowBanner = true
-                    renderFollowBanner(sessionActive)
-                }
-            }, LinearLayout.LayoutParams(dp(38f), dp(38f)))
-            addView(header)
-            addView(setupDetail(getString(R.string.follow_banner_desc)), lp(top = 2, bottom = 12))
-            val followBtn = Button(this@MainActivity).apply {
-                text = getString(R.string.follow_banner_cta)
-                isAllCaps = false
-                textSize = 14.5f
-                setTextColor(Color.WHITE)
-                setTypeface(typeface, Typeface.BOLD)
-                gravity = Gravity.CENTER
-                minHeight = dp(44f)
-                background = diveGradientPill(d, 0xFFE1306C.toInt(), 0xFFF77737.toInt(), 999f)
-                applySkyElevation(3f, 0x45E1306C)
-                setPadding(dp(18f), dp(10f), dp(18f), dp(10f))
-                setOnClickListener {
-                    prefs.dismissedFollowBanner = true
-                    renderFollowBanner(sessionActive)
-                    openExternalUrl(INSTAGRAM_URL)
-                }
-            }
-            addView(followBtn, lp())
-        }
-        followBannerBox.addView(banner, lp(bottom = 12))
+        // Keep the home screen minimal; full attribution & links stay in Settings → About.
+        followBannerBox.visibility = View.GONE
     }
 
     private fun renderShortcutTip(access: Boolean, mic: Boolean) {
@@ -1884,6 +1876,7 @@ class MainActivity : Activity() {
     private fun renderProviders() {
         providerChips.removeAllViews()
         val items = listOf(
+            Triple("custom", "Any AI Agent", getString(if (prefs.hasCredentialsFor("custom")) R.string.provider_tag_ready else R.string.provider_tag_any_ai)),
             Triple("skydive", "Skydive", getString(if (prefs.skydiveSignedIn) R.string.provider_tag_connected else R.string.provider_tag_skydive_webrtc)),
             Triple("gemini_live", "Gemini Live", getString(R.string.provider_tag_free_voice_vision)),
             Triple("openai_realtime", "OpenAI Realtime", getString(if (prefs.openaiKey != null) R.string.provider_tag_voice_vision else R.string.provider_tag_api_key)),
@@ -1941,6 +1934,17 @@ class MainActivity : Activity() {
         providerConfig.removeAllViews()
         providerConfig.addView(divider(), lp(bottom = 10))
         when (prefs.provider) {
+            "custom" -> {
+                val summary = if (prefs.hasCredentialsFor("custom")) {
+                    "${CustomAgentCatalog.chipLabel(prefs.customName, prefs.customBaseUrl, prefs.customModel)} · ${prefs.customModel}"
+                } else {
+                    getString(R.string.about_custom)
+                }
+                providerConfig.addView(setupDetail(summary), lp(bottom = 10))
+                providerConfig.addView(pillButton(getString(R.string.custom_test_save), accentBlue) {
+                    showModelSheet()
+                }, lp())
+            }
             "skydive" -> {
                 val btnRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
                 val signBtn = pillButton(
