@@ -1,29 +1,29 @@
 <resources>
-    <string name="app_name">PhoneDive</string>
-    <string name="service_name">PhoneDive Controls</string>
-    <string name="service_description">Lets PhoneDive read the screen, capture app windows, and tap, drag, scroll and type when you ask. Nothing runs until you trigger PhoneDive.</string>
-    <string name="notif_service_name">PhoneDive Phone Brain</string>
-    <string name="text_action_label">Ask PhoneDive</string>
+    <string name="app_name">Ayan\'s AI</string>
+    <string name="service_name">Ayan\'s AI Controls</string>
+    <string name="service_description">Lets Ayan\'s AI read the screen, capture app windows, and tap, drag, scroll and type when you ask. Nothing runs until you trigger it.</string>
+    <string name="notif_service_name">Ayan\'s AI Brain</string>
+    <string name="text_action_label">Ask Ayan\'s AI</string>
 
     <!-- Status & Header -->
     <string name="status_active">Active</string>
     <string name="status_ready">Ready</string>
     <string name="status_setup">Setup</string>
-    <string name="hero_headline_ready">Ready when you are</string>
-    <string name="hero_headline_active">PhoneDive is live</string>
+    <string name="hero_headline_ready">Ayan\'s AI is ready</string>
+    <string name="hero_headline_active">Ayan\'s AI is live</string>
     <string name="action_done">Done</string>
 
     <!-- Hero & Quick Run -->
-    <string name="btn_start_diving">Start Diving</string>
+    <string name="btn_start_diving">Start Ayan\'s AI</string>
     <string name="btn_stop_session">Stop Session</string>
     <string name="btn_enable_controls">Enable Controls</string>
-    <string name="hint_quick_command">Ask or run a command…</string>
+    <string name="hint_quick_command">Ask Ayan\'s AI anything…</string>
     <string name="btn_run">Run</string>
     <string name="toast_enable_controls_first">Enable Controls first</string>
     <string name="toast_enable_accessibility_first">Enable Accessibility Controls first</string>
 
     <!-- Setup Wizard -->
-    <string name="setup_title">Set up PhoneDive</string>
+    <string name="setup_title">Set up Ayan\'s AI</string>
     <string name="setup_step_of">Step %1$d of %2$d</string>
     <string name="setup_step_mic">Allow the microphone</string>
     <string name="setup_step_ai">Choose your AI</string>
@@ -465,7 +465,20 @@
 
     <!-- Issue #2: Output Display, AI Voice Mute, Custom Wake Word & Experimental 24h Memory -->
     <string name="notif_channel_replies">Assistant replies</string>
-    <string name="notif_reply_title">PhoneDive</string>
+    <string name="about_custom">Connect any AI agent or OpenAI-compatible URL (Groq, Mistral, Grok, Together, Ollama, LM Studio, or custom).</string>
+    <string name="provider_tag_any_ai">Any URL</string>
+    <string name="custom_presets_label">Quick presets</string>
+    <string name="custom_hint_url">Base URL (e.g. https://api.groq.com/openai/v1)</string>
+    <string name="custom_hint_model">Model ID (e.g. llama-3.3-70b-versatile)</string>
+    <string name="custom_hint_key">API Key (optional for Ollama / LM Studio)</string>
+    <string name="custom_hint_name">Display name (optional)</string>
+    <string name="custom_test_save">Test &amp; Save</string>
+    <string name="custom_testing">Testing…</string>
+    <string name="custom_saved_fmt">Connected in %1$d ms ✓</string>
+    <string name="custom_saved_plain">Custom AI saved</string>
+    <string name="custom_missing_fields">Enter both Base URL and Model ID</string>
+    <string name="about_customizer_note">Customized as Ayan\'s AI by Ayan Mansuri (github.com/ayan-mansuri-998).</string>
+    <string name="notif_reply_title">Ayan\'s AI</string>
     <string name="overlay_mode_wake_custom_fmt">Mode: %1$s</string>
     <string name="overlay_chip_wake_custom">Wake</string>
     <string name="mic_wake_custom_short">Wake</string>
@@ -486,7 +499,7 @@
     <string name="output_hint_notification">Send replies as notifications — floating speech box stays hidden.</string>
     <string name="output_hint_both">Show replies in both the floating speech box and notifications.</string>
     <string name="output_hint_none">Floating speech box and reply notifications are completely disabled.</string>
-    <string name="output_hint_notif_perm">Allow Notifications permission so PhoneDive can deliver reply notifications.</string>
+    <string name="output_hint_notif_perm">Allow Notifications permission so Ayan\'s AI can deliver reply notifications.</string>
     <string name="switch_mute_ai_voice">Disable AI voice (Silent)</string>
     <string name="hint_mute_ai_voice">Silences all automatic AI voice output across TTS, Live voice, and confirmation cues.</string>
     <string name="tts_muted_note">AI voice is muted above. Turn it off to re-enable spoken replies.</string>

@@ -8,6 +8,7 @@ object Assistants {
     data class Model(val id: String, val name: String, val note: String = "")
 
     val all = listOf(
+        Provider("custom", "Any AI Agent", "Any AI", R.drawable.ic_ai_custom),
         Provider("skydive", "Skydive", "Skydive", R.drawable.ic_ai_skydive, live = true),
         Provider("gemini_live", "Gemini Live", "Gemini Live", R.drawable.ic_ai_gemini, live = true),
         Provider("openai_realtime", "OpenAI Realtime", "Realtime", R.drawable.ic_ai_openai, live = true),
@@ -22,6 +23,7 @@ object Assistants {
 
     /** The model id that the provider uses now. Skydive has no model choice, so its id is empty. */
     fun currentModel(prefs: Prefs, provider: String = prefs.provider): String = when (provider) {
+        "custom" -> prefs.customModel
         "gemini_live" -> prefs.geminiLiveModel
         "openai_realtime" -> prefs.openaiRealtimeModel
         "openrouter" -> prefs.openrouterModel
@@ -32,10 +34,11 @@ object Assistants {
         else -> ""
     }
 
-    /** The name for the home chip, for example "Gemini 4 Live". */
+    /** The name for the home chip, for example "Gemini 4 Live" or "Groq". */
     fun currentName(prefs: Prefs): String {
         val id = currentModel(prefs)
         return when (prefs.provider) {
+            "custom" -> CustomAgentCatalog.chipLabel(prefs.customName, prefs.customBaseUrl, id)
             "openrouter" -> prefs.openrouterModels.firstOrNull { it.id == id }?.name?.substringAfter(": ")
             "chatgpt" -> prefs.chatGptModels.firstOrNull { it.id == id }?.name
             else -> null
@@ -74,6 +77,7 @@ object Assistants {
     /** Makes a provider and one of its models active. */
     fun select(prefs: Prefs, provider: String, model: String) {
         when (provider) {
+            "custom" -> prefs.customModel = model
             "gemini_live" -> prefs.geminiLiveModel = model
             "openai_realtime" -> prefs.openaiRealtimeModel = model
             "openrouter" -> prefs.openrouterModel = model
